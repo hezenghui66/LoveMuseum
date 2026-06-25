@@ -1,0 +1,180 @@
+/* ========= 照片墙容器 ========= */
+.photo-wall {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+  padding: 10px 0;
+  margin-top: 10px;
+}
+
+/* 弹窗打开暂停 */
+.photo-wall.paused .ring {
+  animation-play-state: paused;
+}
+
+/* ========= 每排 3D 行 ========= */
+.carousel-row {
+  position: relative;
+  width: 100%;
+  height: 210px;
+  perspective: 900px;
+}
+
+.carousel-row--lower {
+  height: 270px;
+}
+
+/* ========= 旋转环 ========= */
+.ring {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.ring--cw  { animation: spin-cw  30s linear infinite; }
+.ring--ccw { animation: spin-ccw 40s linear infinite; }
+
+@keyframes spin-cw  { from { transform: rotateY(0deg);   } to { transform: rotateY(360deg); } }
+@keyframes spin-ccw { from { transform: rotateY(360deg); } to { transform: rotateY(0deg);   } }
+
+/* ========= 卡片 ========= */
+.card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid rgba(255,255,255,0.2);
+  box-shadow: 0 0 14px 2px rgba(232,69,107,0.3);
+  display: flex;
+  align-items: flex-end;
+  cursor: pointer;
+  backface-visibility: visible;
+  will-change: transform;
+}
+
+.card:hover {
+  filter: brightness(1.2);
+  box-shadow: 0 0 20px 5px rgba(232,69,107,0.5);
+}
+
+/* 上排：120×160，半径 280px */
+.card--inner {
+  width: 120px; height: 160px;
+  margin: -80px 0 0 -60px;
+  transform: rotateY(var(--a)) translateZ(280px);
+}
+
+/* 下排：150×200，半径 420px */
+.card--outer {
+  width: 150px; height: 200px;
+  margin: -100px 0 0 -75px;
+  transform: rotateY(var(--a)) translateZ(420px);
+}
+
+/* 照片 */
+.card-img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; border-radius: 10px;
+}
+
+/* 标题 */
+.card-title {
+  position: relative; z-index: 1;
+  width: 100%;
+  font-size: 12px; font-weight: 600; color: #fff;
+  text-shadow: 0 0 4px rgba(0,0,0,0.8);
+  text-align: center;
+  padding: 6px 3px;
+  background: linear-gradient(to top, rgba(0,0,0,0.55), transparent);
+  user-select: none;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* ========= 模态框 ========= */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(5,0,16,0.85);
+  backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center;
+  animation: fadeIn .25s;
+}
+
+.modal {
+  position: relative;
+  background: linear-gradient(145deg, #1e1038, #150a28);
+  border: 1px solid rgba(192,132,252,0.3);
+  border-radius: 20px;
+  padding: 36px 28px 28px;
+  max-width: 520px; width: 92%;
+  text-align: center;
+  box-shadow: 0 0 50px rgba(192,132,252,0.2);
+  animation: modalUp .3s ease-out;
+  overflow: hidden;
+}
+
+@keyframes modalUp {
+  from { opacity: 0; transform: translateY(30px) scale(.95); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-close {
+  position: absolute; top: 12px; right: 16px;
+  background: none; border: none;
+  color: rgba(255,255,255,0.5); font-size: 22px; cursor: pointer;
+}
+.modal-close:hover { color: #fff; }
+
+.modal-title {
+  font-size: 28px; font-weight: 600; color: #fff;
+  letter-spacing: 3px; margin-bottom: 14px;
+  text-shadow: 0 0 15px rgba(232,69,107,0.5);
+}
+
+.modal-photo {
+  width: 100%; height: 350px;
+  object-fit: contain; border-radius: 10px;
+  margin-bottom: 16px;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(0,0,0,0.3);
+}
+
+.modal-story {
+  font-size: 16px; line-height: 1.9; color: #c4b5e3; letter-spacing: 1px; padding: 0 4px;
+}
+
+.modal-btn {
+  margin-top: 20px; padding: 10px 36px;
+  border: 1px solid rgba(192,132,252,0.4); border-radius: 25px;
+  background: rgba(192,132,252,0.15); color: #e0d0ff;
+  font-size: 15px; letter-spacing: 2px; cursor: pointer;
+}
+.modal-btn:hover { background: rgba(192,132,252,0.3); box-shadow: 0 0 15px rgba(192,132,252,0.3); }
+
+/* ========= 模态框漂浮爱心 ========= */
+.modal-float-heart {
+  position: absolute; bottom: -20px; z-index: 0;
+  pointer-events: none;
+  transform: rotate(45deg);
+  border-radius: 0 0 2px 2px;
+  animation: mHeartUp ease-out forwards;
+  opacity: 0; will-change: transform;
+}
+.modal-float-heart::before, .modal-float-heart::after {
+  content: ''; position: absolute;
+  width: 100%; height: 100%;
+  background: inherit; border-radius: 50%;
+}
+.modal-float-heart::before { top: -50%; left: 0; }
+.modal-float-heart::after  { top: 0; left: -50%; }
+
+@keyframes mHeartUp {
+  0%   { transform: rotate(45deg) translateY(0) scale(.4); opacity: 0; }
+  15%  { transform: rotate(45deg) translateY(-20px) scale(1); opacity: .8; }
+  75%  { transform: rotate(45deg) translateY(-180px) scale(.7); opacity: .5; }
+  100% { transform: rotate(45deg) translateY(-280px) scale(.2); opacity: 0; }
+}

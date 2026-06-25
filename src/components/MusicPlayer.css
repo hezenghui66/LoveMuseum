@@ -1,0 +1,146 @@
+/* ========= 音乐播放器 ========= */
+.music-player {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  border-radius: 18px;
+  background: rgba(30, 16, 56, 0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(192, 132, 252, 0.25);
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.4),
+    0 0 20px rgba(170, 59, 255, 0.12);
+  transition: box-shadow 0.3s;
+}
+
+.music-player:hover {
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.4),
+    0 0 30px rgba(192, 132, 252, 0.25);
+}
+
+/* ========= 旋转唱片 ========= */
+.disc {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: conic-gradient(
+    #1e1038, #2a1545, #1e1038, #3a1f5c, #1e1038,
+    #2a1545, #1e1038, #3a1f5c, #1e1038, #2a1545
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 8px rgba(170, 59, 255, 0.3);
+}
+
+.disc--spin {
+  animation: spin 3s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* 唱片中心圆 */
+.disc-inner {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #e8456b;
+  box-shadow: 0 0 6px rgba(232, 69, 107, 0.5);
+}
+
+/* ========= 歌曲信息 ========= */
+.music-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 80px;
+  max-width: 140px;
+}
+
+.music-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.music-artist {
+  font-size: 12px;
+  color: #a78fc7;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ========= 控制按钮 ========= */
+.music-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ctrl-btn {
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #e0d0ff;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.ctrl-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+
+.ctrl-btn--play {
+  width: 38px;
+  height: 38px;
+  font-size: 16px;
+  background: rgba(232, 69, 107, 0.25);
+  box-shadow: 0 0 10px rgba(232, 69, 107, 0.2);
+}
+
+.ctrl-btn--play:hover {
+  background: rgba(232, 69, 107, 0.4);
+  box-shadow: 0 0 16px rgba(232, 69, 107, 0.35);
+}
+
+/* ========= 响应式 ========= */
+@media (max-width: 640px) {
+  .music-player {
+    right: 10px;
+    bottom: 10px;
+    padding: 10px 14px;
+    gap: 10px;
+  }
+  .music-info {
+    min-width: 60px;
+    max-width: 100px;
+  }
+  .music-title { font-size: 13px; }
+  .music-artist { font-size: 11px; }
+  .disc { width: 36px; height: 36px; }
+  .disc-inner { width: 11px; height: 11px; }
+}

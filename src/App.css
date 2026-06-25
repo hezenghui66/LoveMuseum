@@ -1,0 +1,137 @@
+/* ========= 星空容器 ========= */
+.sky {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at bottom, #1b0d3b 0%, #0d0221 60%, #050010 100%);
+}
+
+/* ========= 背景漂浮爱心 ========= */
+.bg-heart {
+  position: absolute;
+  bottom: -40px;
+  pointer-events: none;
+  z-index: 0;
+  background: #e8456b;
+  transform: rotate(45deg);
+  border-radius: 0 0 3px 3px;
+  animation: bgFloat linear infinite;
+}
+.bg-heart::before,
+.bg-heart::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: inherit;
+  border-radius: 50%;
+}
+.bg-heart::before { top: -50%; left: 0; }
+.bg-heart::after  { top: 0; left: -50%; }
+
+@keyframes bgFloat {
+  0%   { transform: rotate(45deg) translateY(0) scale(0.8); opacity: 0; }
+  10%  { opacity: 0.25; }
+  90%  { opacity: 0.25; }
+  100% { transform: rotate(45deg) translateY(-105vh) scale(1.1); opacity: 0; }
+}
+
+/* ========= 星星 ========= */
+.star {
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+  animation: twinkle ease-in-out infinite alternate;
+  box-shadow: 0 0 6px 2px rgba(255, 255, 255, 0.6);
+}
+
+@keyframes twinkle {
+  0%   { opacity: 0.2; transform: scale(1); }
+  50%  { opacity: 0.8; transform: scale(1.3); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* ========= 流星 ========= */
+.shooting-star {
+  position: absolute;
+  top: -10%;
+  left: 70%;
+  width: 2px;
+  height: 80px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0), #fff);
+  border-radius: 50%;
+  animation: shoot 4s ease-in infinite;
+  opacity: 0;
+}
+.shooting-star--2 {
+  left: 30%;
+  animation-delay: 2.5s;
+  animation-duration: 5s;
+}
+
+@keyframes shoot {
+  0%   { opacity: 0; transform: translate(0, 0) rotate(-25deg); }
+  5%   { opacity: 1; }
+  15%  { opacity: 1; transform: translate(-200px, 400px) rotate(-25deg); }
+  16%  { opacity: 0; transform: translate(-200px, 400px) rotate(-25deg); }
+  100% { opacity: 0; transform: translate(0, 0) rotate(-25deg); }
+}
+
+/* ========= 主体内容 ========= */
+.content {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  z-index: 1;
+  padding: 40px 20px 220px;
+}
+
+.title {
+  font-size: clamp(28px, 6vw, 60px);
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 4px;
+  text-shadow: 0 0 30px rgba(192, 132, 252, 0.7), 0 0 80px rgba(170, 59, 255, 0.4);
+  animation: fadeIn 1.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ========= 恋爱计时器 ========= */
+.love-timer {
+  font-size: clamp(15px, 2.3vw, 20px);
+  color: #e0ccff;
+  letter-spacing: 2px;
+  text-shadow:
+    0 0 12px rgba(192, 132, 252, 0.6),
+    0 0 30px rgba(232, 69, 107, 0.3);
+  animation: fadeIn 1.8s ease-out;
+  margin-bottom: 10px;
+}
+.love-timer span {
+  display: inline-block;
+  min-width: 2ch;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 0 16px rgba(255, 150, 200, 0.7);
+}
+
+/* ========= 粒子爱心容器 ========= */
+.particle-heart-wrap {
+  width: min(380px, 88vw);
+  height: min(380px, 88vw);
+  animation: fadeIn 2s ease-out;
+}
+
+.particle-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
