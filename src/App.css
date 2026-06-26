@@ -3,6 +3,8 @@
   position: relative;
   width: 100%;
   min-height: 100vh;
+  padding-bottom: 300px;
+  overflow-y: auto;
   background: radial-gradient(ellipse at bottom, #1b0d3b 0%, #0d0221 60%, #050010 100%);
 }
 
@@ -16,6 +18,7 @@
   transform: rotate(45deg);
   border-radius: 0 0 3px 3px;
   animation: bgFloat linear infinite;
+  will-change: transform, opacity;
 }
 .bg-heart::before,
 .bg-heart::after {
@@ -43,6 +46,7 @@
   border-radius: 50%;
   animation: twinkle ease-in-out infinite alternate;
   box-shadow: 0 0 6px 2px rgba(255, 255, 255, 0.6);
+  will-change: transform, opacity;
 }
 
 @keyframes twinkle {
@@ -62,6 +66,7 @@
   border-radius: 50%;
   animation: shoot 4s ease-in infinite;
   opacity: 0;
+  will-change: transform, opacity;
 }
 .shooting-star--2 {
   left: 30%;

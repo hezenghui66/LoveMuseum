@@ -4,9 +4,9 @@ import './MusicPlayer.css'
 const PLAYLIST = [
   { title: '水星记', artist: '郭顶',  src: 'music/song1.mp3' },
   { title: '我们俩', artist: '郭顶',  src: 'music/song2.mp3' },
-  { title: '晴天',   artist: '周杰伦', src: 'music/song3.mp3' },
-  { title: '太阳',   artist: '曲肖冰', src: 'music/song4.mp3' },
-  { title: '形容',   artist: '沈以诚', src: 'music/song5.mp3' },
+  { title: '晴天',   artist: '周杰伦', src: 'music/song5.mp3' },
+  { title: '太阳',   artist: '曲肖冰', src: 'music/song3.mp3' },
+  { title: '形容',   artist: '沈以诚', src: 'music/song4.mp3' },
 ]
 
 export default function MusicPlayer() {

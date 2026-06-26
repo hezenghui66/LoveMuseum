@@ -83,9 +83,11 @@ export default function PhotoWall() {
         <div className="carousel-row">
           <div className="ring ring--cw">
             {innerCards.map((card) => (
-              <div key={card.title} className="card card--inner"
-                style={{ '--a': `${card.angle}deg` }} onClick={() => openModal(card)}>
-                <img className="card-img" src={card.photo} alt={card.title} loading="lazy" />
+              <div key={card.title} className="card-wrap card-wrap--inner"
+                style={{ '--a': `${card.angle}deg` }}>
+                <div className="card card--inner" onClick={() => openModal(card)}>
+                  <img className="card-img" src={card.photo} alt={card.title} loading="lazy" />
+                </div>
                 <span className="card-title">{card.title}</span>
               </div>
             ))}
@@ -96,9 +98,11 @@ export default function PhotoWall() {
         <div className="carousel-row carousel-row--lower">
           <div className="ring ring--ccw">
             {outerCards.map((card) => (
-              <div key={card.title} className="card card--outer"
-                style={{ '--a': `${card.angle}deg` }} onClick={() => openModal(card)}>
-                <img className="card-img" src={card.photo} alt={card.title} loading="lazy" />
+              <div key={card.title} className="card-wrap card-wrap--outer"
+                style={{ '--a': `${card.angle}deg` }}>
+                <div className="card card--outer" onClick={() => openModal(card)}>
+                  <img className="card-img" src={card.photo} alt={card.title} loading="lazy" />
+                </div>
                 <span className="card-title">{card.title}</span>
               </div>
             ))}

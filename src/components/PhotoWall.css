@@ -1,12 +1,15 @@
 /* ========= 照片墙容器 ========= */
 .photo-wall {
   width: 100%;
+  height: 600px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 36px;
   padding: 10px 0;
   margin-top: 10px;
+  margin-bottom: 200px;
+  will-change: transform;
 }
 
 /* 弹窗打开暂停 */
@@ -18,12 +21,14 @@
 .carousel-row {
   position: relative;
   width: 100%;
-  height: 210px;
+  height: 190px;
   perspective: 900px;
+  will-change: transform;
+  overflow: visible;
 }
 
 .carousel-row--lower {
-  height: 270px;
+  height: 230px;
 }
 
 /* ========= 旋转环 ========= */
@@ -40,20 +45,38 @@
 @keyframes spin-cw  { from { transform: rotateY(0deg);   } to { transform: rotateY(360deg); } }
 @keyframes spin-ccw { from { transform: rotateY(360deg); } to { transform: rotateY(0deg);   } }
 
-/* ========= 卡片 ========= */
-.card {
+/* ========= 卡片容器（3D 定位） ========= */
+.card-wrap {
   position: absolute;
   top: 50%;
   left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  backface-visibility: visible;
+  will-change: transform;
+}
+
+/* 内环卡片容器：半径 220px */
+.card-wrap--inner {
+  margin: -80px 0 0 -50px;
+  transform: rotateY(var(--a)) translateZ(220px);
+}
+
+/* 外环卡片容器：半径 350px */
+.card-wrap--outer {
+  margin: -95px 0 0 -60px;
+  transform: rotateY(var(--a)) translateZ(350px);
+}
+
+/* ========= 卡片 ========= */
+.card {
   border-radius: 12px;
   overflow: hidden;
   border: 2px solid rgba(255,255,255,0.2);
   box-shadow: 0 0 14px 2px rgba(232,69,107,0.3);
-  display: flex;
-  align-items: flex-end;
   cursor: pointer;
-  backface-visibility: visible;
-  will-change: transform;
+  flex-shrink: 0;
 }
 
 .card:hover {
@@ -61,38 +84,39 @@
   box-shadow: 0 0 20px 5px rgba(232,69,107,0.5);
 }
 
-/* 上排：120×160，半径 280px */
+/* 内环：100×130 */
 .card--inner {
-  width: 120px; height: 160px;
-  margin: -80px 0 0 -60px;
-  transform: rotateY(var(--a)) translateZ(280px);
+  width: 100px;
+  height: 130px;
 }
 
-/* 下排：150×200，半径 420px */
+/* 外环：120×155 */
 .card--outer {
-  width: 150px; height: 200px;
-  margin: -100px 0 0 -75px;
-  transform: rotateY(var(--a)) translateZ(420px);
+  width: 120px;
+  height: 155px;
 }
 
 /* 照片 */
 .card-img {
-  position: absolute; inset: 0;
-  width: 100%; height: 100%;
-  object-fit: cover; border-radius: 10px;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-/* 标题 */
+/* ========= 卡片标题（在卡片外部下方） ========= */
 .card-title {
-  position: relative; z-index: 1;
-  width: 100%;
-  font-size: 12px; font-weight: 600; color: #fff;
-  text-shadow: 0 0 4px rgba(0,0,0,0.8);
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #e0d0ff;
+  text-shadow: 0 0 6px rgba(192,132,252,0.6);
   text-align: center;
-  padding: 6px 3px;
-  background: linear-gradient(to top, rgba(0,0,0,0.55), transparent);
+  white-space: nowrap;
+  max-width: 110px;
+  overflow: hidden;
+  text-overflow: ellipsis;
   user-select: none;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 
 /* ========= 模态框 ========= */
